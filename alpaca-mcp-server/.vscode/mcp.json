@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "alpaca-trader": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/target/release/alpaca-mcp-server",
+      "env": {
+        "ALPACA_API_KEY_ID": "${env:ALPACA_API_KEY_ID}",
+        "ALPACA_API_SECRET_KEY": "${env:ALPACA_API_SECRET_KEY}"
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+[package]
+name = "alpaca-mcp-server"
+version = "0.1.0"
+edition = "2021"
+description = "Alpaca paper-trading MCP server — exposes Alpaca Trading & Market Data API as MCP tools"
+
+[[bin]]
+name = "alpaca-mcp-server"
+path = "src/main.rs"
+
+[dependencies]
+# MCP server SDK (official Rust SDK)
+rmcp = { version = "1.5", features = [
+    "server",
+    "macros",
+    "schemars",
+    "transport-io",
+] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# HTTP client for Alpaca REST API
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# JSON Schema generation (required by rmcp macros)
+schemars = "0.8"
+
+# Environment / config
+dotenvy = "0.15"
+
+# HTTP server (dashboard API)
+axum = { version = "0.8", features = ["json"] }
+tower-http = { version = "0.6", features = ["cors", "fs", "trace"] }
+tokio-stream = "0.1"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
