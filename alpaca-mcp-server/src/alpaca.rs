@@ -132,16 +132,7 @@ impl AlpacaClient {
 
     pub async fn cancel_order(&self, order_id: &str) -> Result<()> {
         let path = format!("/orders/{}", order_id);
-        let resp = self
-            .trading(Method::DELETE, &path)
-            .send()
-            .await
-            .context("HTTP request failed")?;
-        let status = resp.status();
-        if !status.is_success() && status != StatusCode::NO_CONTENT {
-            let body = resp.text().await.unwrap_or_default();
-            anyhow::bail!("Alpaca API error {status}: {body}");
-        }
+        Self::send_optional::<Value>(self.trading(Method::DELETE, &path)).await?;
         Ok(())
     }
 
@@ -196,16 +187,7 @@ impl AlpacaClient {
 
     pub async fn delete_watchlist(&self, watchlist_id: &str) -> Result<()> {
         let path = format!("/watchlists/{}", watchlist_id);
-        let resp = self
-            .trading(Method::DELETE, &path)
-            .send()
-            .await
-            .context("HTTP request failed")?;
-        let status = resp.status();
-        if !status.is_success() && status != StatusCode::NO_CONTENT {
-            let body = resp.text().await.unwrap_or_default();
-            anyhow::bail!("Alpaca API error {status}: {body}");
-        }
+        Self::send_optional::<Value>(self.trading(Method::DELETE, &path)).await?;
         Ok(())
     }
 
